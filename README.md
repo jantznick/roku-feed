@@ -2,7 +2,7 @@
 
 \* **Work in progress:** A configurable-feeds / multi-publisher direction is underway (`backend/`, `frontend/`, account-linked Roku sync). The sports scraper and clients below remain the supported path today; that existing work will be ported onto the new platform over time. See [Future migration](#future-migration-configurable-feeds).
 
-This project scrapes `onhockey.tv` for NHL, NHL Rookie Camp, NCAA Men's, and AHL hockey games, generates poster images for each game, and creates a Roku-compatible JSON content feed.
+This project scrapes `onhockey.tv` for NHL, NHL Rookie Camp, NCAA Men's, AHL, and PWHL hockey games, generates poster images for each game, and creates a Roku-compatible JSON content feed.
 
 ## Apps in this repo
 
@@ -20,7 +20,7 @@ This project scrapes `onhockey.tv` for NHL, NHL Rookie Camp, NCAA Men's, and AHL
 
 ## Features
 
-- Scrapes NHL, NHL Rookie Camp, NCAA Men's, and AHL hockey games.
+- Scrapes NHL, NHL Rookie Camp, NCAA Men's, AHL, and PWHL hockey games.
 - Resolves modern onhockey providers (`streamd`, `plytvme`, `mtchor`, `fluidtv`, `brcove`, `vodcast`, `sportpl`) to HLS.
 - Scrapes TimStreams (tim-streams.com) live-TV into `24/7 Channels` (US sports), `Entertainment`, and `Cartoons` (catalog logos used as posters).
 - Generates dynamic poster images for each game.

@@ -317,7 +317,7 @@ async function main() {
 
     const allLeagueKeys = Object.keys(feed).filter(key => Array.isArray(feed[key]));
     const knownNonSoccerLeagues = new Set([
-        'NHL', 'NHL Rookie Camp', 'NCAA D1 Mens', 'AHL', 'BASKETBALL', 'AMERICAN-FOOTBALL',
+        'NHL', 'NHL Rookie Camp', 'NCAA D1 Mens', 'AHL', 'PWHL', 'BASKETBALL', 'AMERICAN-FOOTBALL',
         'BASEBALL', 'HOCKEY', 'MOTOR-SPORTS', '24/7 Channels', 'Entertainment', 'Movies', 'News', 'Cartoons',
     ]);
     prioritizeUsSoccer(feed, knownNonSoccerLeagues);

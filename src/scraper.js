@@ -660,7 +660,7 @@ export async function scrapeMainPage(browser) {
         const games = await page.evaluate((extractStreamLinksStr) => {
             const evaledExtractStreamLinks = new Function(`return ${extractStreamLinksStr}`)();
             const scrapedGames = [];
-            const leaguesToScrape = ["NHL", "NHL Rookie Camp", "NCAA D1 Men", "AHL"];
+            const leaguesToScrape = ["NHL", "NHL Rookie Camp", "NCAA D1 Men", "AHL", "PWHL"];
 
             /**
              * Dates live in sibling <tbody class="Date"> rows, not inside the league tbody.
@@ -728,6 +728,8 @@ export async function scrapeMainPage(browser) {
                                 league = 'NCAA';
                             } else if (leagueName.includes('AHL')) {
                                 league = 'AHL';
+                            } else if (leagueName === 'PWHL') {
+                                league = 'PWHL';
                             } else if (leagueName.includes('Rookie Camp')) {
                                 league = 'NHL Rookie Camp';
                             } else {
