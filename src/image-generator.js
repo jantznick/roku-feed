@@ -241,6 +241,7 @@ export async function generateImages(browser, games) {
             case 'NHL':
             case 'NHL Rookie Camp':
             case 'AHL':
+            case 'PWHL':
                 leagueLogoB64 = nhlLogoB64;
                 break;
             case 'NCAA':
