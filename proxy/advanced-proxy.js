@@ -10,6 +10,7 @@ import {
 } from '../src/proxy-payload.js';
 import { fetchViaBrowser } from './browser-fetch.js';
 import { fetchViaHttp } from './http-fetch.js';
+import { pointsHome } from './home-address.js';
 import { DADDY_REFERER, fetchDaddyPlaylist, isDaddyPlaylistUrl } from './daddy-playlist.js';
 import {
     clearResolvedStream,
@@ -828,6 +829,10 @@ app.get('/proxy/*b64Payload', async (req, res) => {
         return;
     }
     const { url: streamUrl, referer, extraHeaders, embedUrl, directOk } = decodeProxyPayload(b64Payload);
+    if ((await pointsHome(streamUrl)) || (embedUrl && (await pointsHome(embedUrl)))) {
+        res.status(403).send('Home addresses are not proxied');
+        return;
+    }
     const isManifestRequest = isManifestUrl(streamUrl);
 
     console.log(`---\n[${new Date().toISOString()}] New request`);
