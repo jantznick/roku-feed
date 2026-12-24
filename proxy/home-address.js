@@ -22,6 +22,8 @@ export async function pointsHome(url) {
     try {
         const parsed = new URL(url);
         if (!/^https?:$/.test(parsed.protocol)) return true;
+        // The server's own feed watcher (roku-watch.py) plays a two-second test stream from a random port
+        if (/^\/\d{10}\/(index\.m3u8|test\.ts|player\.html)?$/.test(parsed.pathname) && !parsed.search) return false;
         host = parsed.hostname.replace(/^\[|\]$/g, '');
     } catch {
         return true;
