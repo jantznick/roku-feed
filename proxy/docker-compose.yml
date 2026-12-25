@@ -33,5 +33,12 @@ services:
       DBUS_SESSION_BUS_ADDRESS: "/dev/null"
     # Chromium needs more than Docker's default 64MB /dev/shm
     shm_size: "2gb"
+    # Is the program answering? (ticket 549; real playback is checked by ~/.local/share/roku-watch)
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8787/"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     init: true
     restart: unless-stopped
