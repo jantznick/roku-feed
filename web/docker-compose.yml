@@ -31,3 +31,10 @@ services:
       SCORES_URL: "${SCORES_URL:-}"
       SCORES_TOKEN: "${SCORES_TOKEN:-}"
     restart: unless-stopped
+    # Is the program answering? (ticket 549; real playback is checked by ~/.local/share/roku-watch)
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/health"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
