@@ -2,24 +2,25 @@
 #   docker build -f proxy/Dockerfile -t roku-hls-proxy .
 #   docker compose -f proxy/docker-compose.yml up -d --build
 
-FROM node:20-bookworm-slim
+FROM node:24-trixie-slim
 
 # Chromium runtime deps for Puppeteer-bundled Chrome
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
         ffmpeg \
         fonts-liberation \
-        libasound2 \
-        libatk-bridge2.0-0 \
-        libatk1.0-0 \
+        libasound2t64 \
+        libatk-bridge2.0-0t64 \
+        libatk1.0-0t64 \
         libcairo2 \
-        libcups2 \
+        libcups2t64 \
         libdbus-1-3 \
         libdrm2 \
         libgbm1 \
-        libglib2.0-0 \
-        libgtk-3-0 \
+        libglib2.0-0t64 \
+        libgtk-3-0t64 \
         libnspr4 \
         libnss3 \
         libpango-1.0-0 \
@@ -40,7 +41,10 @@ WORKDIR /app
 # Install proxy dependencies (Puppeteer downloads Chrome during npm ci)
 COPY proxy/package.json proxy/package-lock.json ./proxy/
 WORKDIR /app/proxy
-RUN npm ci --omit=dev
+# Chrome goes where the node user can read it; npm isn't needed at run time
+ENV PUPPETEER_CACHE_DIR=/opt/puppeteer
+RUN npm ci --omit=dev \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /root/.npm
 
 # App source: proxy + shared src modules it imports
 WORKDIR /app
@@ -58,6 +62,8 @@ ENV PORT=8787
 ENV PROXY_HOST=192.168.1.50:8787
 
 WORKDIR /app/proxy
+# Chrome and ffmpeg open pages and streams from sites nobody vouches for: not as root
+USER node
 EXPOSE 8787
 
 # Do not use --env-file here; compose/env injects vars
