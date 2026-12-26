@@ -22,3 +22,12 @@ latest-scrape-failure.html
 probe-*.html
 probe-*.json
 *.zip
+
+# Secret or local-only files
+secretfeedfilename.json
+**/.env
+**/.env.*
+!**/.env.example
+cron.log*
+/src/data/
+/src/dist/
