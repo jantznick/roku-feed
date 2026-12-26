@@ -41,4 +41,7 @@ services:
       retries: 3
       start_period: 30s
     init: true
+    # Chrome and ffmpeg open streams from sites nobody vouches for: no extra rights inside the container
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
