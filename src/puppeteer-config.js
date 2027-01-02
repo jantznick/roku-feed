@@ -103,6 +103,33 @@ export function getPuppeteerLaunchOptions() {
 }
 
 /**
+ * Refuse every file download in this browser, pop-ups and new windows included:
+ * ads on the stream sites push files into the user's Downloads folder.
+ * A failure is logged, never thrown, so it can't stop a run.
+ * @param {import('puppeteer').Browser} browser
+ * @returns {Promise<import('puppeteer').Browser>} the same browser
+ */
+export async function denyDownloads(browser) {
+    try {
+        const session = await browser.target().createCDPSession();
+        // The session stays open on purpose: the setting belongs to it.
+        for (const context of browser.browserContexts()) {
+            await session.send('Browser.setDownloadBehavior', {
+                behavior: 'deny',
+                ...(context.id ? { browserContextId: context.id } : {}),
+            });
+        }
+        // Contexts made later don't inherit it, so they get it when they are created.
+        const createContext = browser.createBrowserContext.bind(browser);
+        browser.createBrowserContext = (options = {}) =>
+            createContext({ downloadBehavior: { policy: 'deny' }, ...options });
+    } catch (error) {
+        console.warn(`[puppeteer] could not turn off downloads: ${error?.message || error}`);
+    }
+    return browser;
+}
+
+/**
  * Launch Chromium/Chrome with stealth patches applied.
  * Prefer this over raw `puppeteer.launch` for callers that need the base module.
  * Tries headless shell first in Docker; on SIGSEGV-style launch failure, retries
@@ -118,14 +145,14 @@ export async function launchBrowser(extraOptions = {}) {
     }
 
     try {
-        return await puppeteerExtra.launch(options);
+        return await denyDownloads(await puppeteerExtra.launch(options));
     } catch (firstErr) {
         const triedShell = options.headless === 'shell';
         if (!triedShell) throw firstErr;
         console.warn(
             `[puppeteer] headless shell launch failed (${firstErr.message}); retrying full Chrome headless`
         );
-        return puppeteerExtra.launch({ ...options, headless: true });
+        return denyDownloads(await puppeteerExtra.launch({ ...options, headless: true }));
     }
 }
 

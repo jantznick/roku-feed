@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import fs from 'fs/promises';
 import puppeteer from 'puppeteer';
+import { denyDownloads } from './puppeteer-config.js';
 import { getFinalStreamUrl } from './streamed-scraper.js';
 import {
     buildFetchHeaders,
@@ -236,7 +237,7 @@ async function testEmbedUrl(embedUrl) {
 
     let browser;
     try {
-        browser = await puppeteer.launch({ headless: true });
+        browser = await denyDownloads(await puppeteer.launch({ headless: true }));
         const finalStreamInfo = await getFinalStreamUrl(browser, embedUrl);
 
         if (!finalStreamInfo) {
