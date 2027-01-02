@@ -15,7 +15,7 @@
     "expo": "^54.0.23",
     "expo-dev-client": "~6.0.17",
     "expo-linking": "~8.0.8",
-    "expo-router": "^6.0.14",
+    "expo-router": "^58.1.2",
     "expo-status-bar": "^3.0.8",
     "expo-video": "^3.0.14",
     "fuse.js": "^7.1.0",
